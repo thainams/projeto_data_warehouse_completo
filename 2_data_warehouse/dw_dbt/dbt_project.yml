@@ -1,36 +1,25 @@
-
-# Name your project! Project names should contain only lowercase characters
-# and underscores. A good package name should reflect your organization's
-# name or the intended use of these models
-name: 'dw_dbt'
+name: 'dw_dbt'   # Nome do projeto (deve bater com o profiles.yml)
 version: '1.0.0'
+profile: 'dw_dbt' # Perfil que o dbt vai buscar no profiles.yml
 
-# This setting configures which "profile" dbt uses for this project.
-profile: 'dw_dbt'
-
-# These configurations specify where dbt should look for different types of files.
-# The `model-paths` config, for example, states that models in this project can be
-# found in the "models/" directory. You probably won't need to change these!
+# Onde cada tipo de artefato está localizado
 model-paths: ["models"]
-analysis-paths: ["analyses"]
-test-paths: ["tests"]
 seed-paths: ["seeds"]
+test-paths: ["tests"]
 macro-paths: ["macros"]
-snapshot-paths: ["snapshots"]
 
-clean-targets:         # directories to be removed by `dbt clean`
-  - "target"
-  - "dbt_packages"
+vars:
+  "dbt_date:time_zone": "America/Sao_Paulo"  # Fuso horário para o pacote dbt-date
 
+clean-targets:          # O que "dbt clean" remove
+  - "target"            # Artefatos compilados
+  - "dbt_packages"      # Pacotes instalados
 
-# Configuring models
-# Full documentation: https://docs.getdbt.com/docs/configuring-models
-
-# In this example config, we tell dbt to build all models in the example/
-# directory as views. These settings can be overridden in the individual model
-# files using the `{{ config(...) }}` macro.
 models:
-  dw_dbt:
-    # Config indicated by + and applies to all files under models/example/
-    example:
-      +materialized: view
+  dw_bootcamp:
+    staging:
+      +materialized: view    # Staging são views — baratas para recriar, sem custo de storage
+    intermediate:
+      +materialized: table   # Intermediate são tabelas — consultadas com frequência
+    mart:
+      +materialized: table   # Mart são tabelas — consumo direto por ferramentas de BI

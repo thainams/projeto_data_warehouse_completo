@@ -1,0 +1,91 @@
+[0m16:00:00.935964 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001ED35D5A120>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001ED326996D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001ED38307C50>]}
+
+
+============================== 16:00:00.986815 | bf546457-2c69-4862-8c5d-63b63af40913 ==============================
+[0m16:00:00.986815 [info ] [MainThread]: Running with dbt=1.12.8
+[0m16:00:00.988461 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\thain\\.dbt', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'invocation_command': 'dbt debug', 'log_path': 'logs'}
+[0m16:00:01.212998 [info ] [MainThread]: dbt version: 1.12.8
+[0m16:00:01.214409 [info ] [MainThread]: python version: 3.13.14
+[0m16:00:01.215016 [info ] [MainThread]: python path: C:\Users\thain\OneDrive\Área de Trabalho\projeto_engenharia_de_dados\1_local_setup\.venv\Scripts\python.exe
+[0m16:00:01.217060 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m16:00:03.821481 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+DLL load failed while importing _psycopg: Uma política de Controle de Aplicativo bloqueou este arquivo.
+[0m16:00:03.830209 [error] [MainThread]: Traceback (most recent call last):
+  File "C:\Users\thain\OneDrive\Área de Trabalho\projeto_engenharia_de_dados\1_local_setup\.venv\Lib\site-packages\dbt\cli\requires.py", line 198, in wrapper
+    result, success = func(*args, **kwargs)
+                      ~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\thain\OneDrive\Área de Trabalho\projeto_engenharia_de_dados\1_local_setup\.venv\Lib\site-packages\dbt\cli\requires.py", line 144, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\thain\OneDrive\Área de Trabalho\projeto_engenharia_de_dados\1_local_setup\.venv\Lib\site-packages\dbt\cli\main.py", line 440, in debug
+    results = task.run()
+  File "C:\Users\thain\OneDrive\Área de Trabalho\projeto_engenharia_de_dados\1_local_setup\.venv\Lib\site-packages\dbt\task\debug.py", line 114, in run
+    load_profile_status: SubtaskStatus = self._load_profile()
+                                         ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\thain\OneDrive\Área de Trabalho\projeto_engenharia_de_dados\1_local_setup\.venv\Lib\site-packages\dbt\task\debug.py", line 205, in _load_profile
+    profile: Profile = Profile.render(
+                       ~~~~~~~~~~~~~~^
+        renderer,
+        ^^^^^^^^^
+    ...<5 lines>...
+        getattr(self.args, "threads", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\thain\OneDrive\Área de Trabalho\projeto_engenharia_de_dados\1_local_setup\.venv\Lib\site-packages\dbt\config\profile.py", line 404, in render
+    return cls.from_raw_profiles(
+           ~~~~~~~~~~~~~~~~~~~~~^
+        raw_profiles=raw_profiles,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        threads_override=threads_override,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\thain\OneDrive\Área de Trabalho\projeto_engenharia_de_dados\1_local_setup\.venv\Lib\site-packages\dbt\config\profile.py", line 370, in from_raw_profiles
+    return cls.from_raw_profile_info(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        raw_profile=raw_profile,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        threads_override=threads_override,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\thain\OneDrive\Área de Trabalho\projeto_engenharia_de_dados\1_local_setup\.venv\Lib\site-packages\dbt\config\profile.py", line 326, in from_raw_profile_info
+    credentials: Credentials = cls._credentials_from_profile(
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        profile_data, profile_name, target_name
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\thain\OneDrive\Área de Trabalho\projeto_engenharia_de_dados\1_local_setup\.venv\Lib\site-packages\dbt\config\profile.py", line 150, in _credentials_from_profile
+    cls = load_plugin(typename)
+  File "C:\Users\thain\OneDrive\Área de Trabalho\projeto_engenharia_de_dados\1_local_setup\.venv\Lib\site-packages\dbt\adapters\factory.py", line 239, in load_plugin
+    return FACTORY.load_plugin(name)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\thain\OneDrive\Área de Trabalho\projeto_engenharia_de_dados\1_local_setup\.venv\Lib\site-packages\dbt\adapters\factory.py", line 68, in load_plugin
+    mod: Any = import_module("." + name, "dbt.adapters")
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1395, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "C:\Users\thain\OneDrive\Área de Trabalho\projeto_engenharia_de_dados\1_local_setup\.venv\Lib\site-packages\dbt\adapters\postgres\__init__.py", line 4, in <module>
+    from dbt.adapters.postgres.connections import PostgresConnectionManager, PostgresCredentials
+  File "C:\Users\thain\OneDrive\Área de Trabalho\projeto_engenharia_de_dados\1_local_setup\.venv\Lib\site-packages\dbt\adapters\postgres\connections.py", line 15, in <module>
+    import psycopg2
+  File "C:\Users\thain\OneDrive\Área de Trabalho\projeto_engenharia_de_dados\1_local_setup\.venv\Lib\site-packages\psycopg2\__init__.py", line 64, in <module>
+    from psycopg2._psycopg import (                     # noqa
+    ...<10 lines>...
+    )
+ImportError: DLL load failed while importing _psycopg: Uma política de Controle de Aplicativo bloqueou este arquivo.
+
+[0m16:00:03.831666 [debug] [MainThread]: Command `python -m dbt.cli.main debug` failed at 16:00:03.831509 after 3.40 seconds
+[0m16:00:03.832040 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001ED383D3BB0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001ED38442450>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001ED384B0D10>]}
+[0m16:00:03.832421 [debug] [MainThread]: Flushing usage events
+[0m16:00:04.858450 [debug] [MainThread]: An error was encountered while trying to flush usage events
