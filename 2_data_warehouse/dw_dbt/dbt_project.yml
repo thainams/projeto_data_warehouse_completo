@@ -16,7 +16,7 @@ clean-targets:          # O que "dbt clean" remove
   - "dbt_packages"      # Pacotes instalados
 
 models:
-  dw_bootcamp:
+  dw_dbt:
     staging:
       +materialized: view    # Staging são views — baratas para recriar, sem custo de storage
     intermediate:

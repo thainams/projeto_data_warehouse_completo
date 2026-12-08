@@ -1,0 +1,16 @@
+# Perfil de exemplo do dbt
+# As credenciais sao fornecidas por variaveis de ambiente.
+
+dw_dbt:
+  target: dev
+
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DBT_HOST', 'localhost') }}"
+      port: "{{ env_var('DBT_PORT', '5433') | int }}"
+      user: "{{ env_var('DBT_USER') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      dbname: dbt_db
+      schema: public
+      threads: "{{ env_var('DBT_THREADS', '1') | int }}"

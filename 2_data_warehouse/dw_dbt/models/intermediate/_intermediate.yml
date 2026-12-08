@@ -1,0 +1,69 @@
+version: 2
+models:
+- name: int_dim_airport
+  description: Dimensão de aeroportos com uma linha por código de aeroporto. Seleciona o maior nome em
+    ordem textual (MAX) quando há mais de um nome por código.
+  columns:
+  - name: airport_id
+    description: Código identificador do aeroporto.
+  - name: airport_name
+    description: Nome selecionado por MAX(airport_name) para cada código de aeroporto.
+- name: int_dim_carrier
+  description: Dimensão de companhias aéreas com uma linha por código de companhia. Seleciona o maior
+    nome em ordem textual (MAX) para cada código.
+  columns:
+  - name: carrier_id
+    description: Código identificador da companhia aérea.
+  - name: carrier_name
+    description: Nome selecionado por MAX(carrier_name) para cada código de companhia aérea.
+- name: int_dim_month
+  description: Dimensão temporal com combinações distintas de ano, mês e chave mensal presentes no staging.
+  columns:
+  - name: month_id
+    description: Chave do mês no formato AAAAMM.
+  - name: year
+    description: Ano de referência.
+  - name: month
+    description: Mês de referência, representado numericamente.
+- name: int_fct_flight_delays
+  description: Fato de atrasos de voos com chaves de mês, companhia e aeroporto, métricas de voos e atrasos.
+    Preserva uma linha por registro do staging, sem agregação; a unicidade da combinação das três chaves
+    não é garantida pelo SQL.
+  columns:
+  - name: month_id
+    description: Chave do mês no formato AAAAMM.
+  - name: carrier_id
+    description: Código identificador da companhia aérea.
+  - name: airport_id
+    description: Código identificador do aeroporto.
+  - name: arr_flights
+    description: Quantidade de voos de chegada registrados na origem.
+  - name: arr_del15
+    description: Quantidade de voos com atraso na chegada de pelo menos 15 minutos.
+  - name: arr_cancelled
+    description: Quantidade de voos cancelados.
+  - name: arr_diverted
+    description: Quantidade de voos desviados.
+  - name: arr_delay
+    description: Total de minutos de atraso na chegada.
+  - name: carrier_delay
+    description: Minutos de atraso atribuídos à causa companhia aérea.
+  - name: weather_delay
+    description: Minutos de atraso atribuídos à causa condições meteorológicas.
+  - name: nas_delay
+    description: Minutos de atraso atribuídos à causa sistema nacional de aviação (NAS).
+  - name: security_delay
+    description: Minutos de atraso atribuídos à causa segurança.
+  - name: late_aircraft_delay
+    description: Minutos de atraso atribuídos à causa atraso da aeronave em operação anterior.
+  - name: carrier_ct
+    description: Contagem atribuída à causa companhia aérea na origem; pode conter frações.
+  - name: weather_ct
+    description: Contagem atribuída à causa condições meteorológicas na origem; pode conter frações.
+  - name: nas_ct
+    description: Contagem atribuída à causa sistema nacional de aviação (NAS) na origem; pode conter frações.
+  - name: security_ct
+    description: Contagem atribuída à causa segurança na origem; pode conter frações.
+  - name: late_aircraft_ct
+    description: Contagem atribuída à causa atraso da aeronave em operação anterior na origem; pode conter
+      frações.
