@@ -8,7 +8,7 @@
 | Migração dos dados | Risco de divergência entre ambientes | Dumps e comparação de contagens de 11 objetos | Contagens equivalentes, não comparação célula a célula |
 | Aviso de Node.js 20 no Actions | Versões antigas das actions | checkout v5, setup-python v6, upload-artifact v6 via PR #1 | PR mesclado; quatro execuções bem-sucedidas antes do commit final de .gitignore |
 | CI demorada | Seed domina duração | Medição do gargalo, sem otimização prematura | Primeira CI 20min06s; seed 18min53s (~94%) |
-| Risco de perder segredos na recuperação | Chave Fernet não estava nos .env | Recuperação da chave dos serviços, backup simétrico GPG AES-256 | Chave consistente entre serviços; descriptografia de arquivo testada, credenciais restauradas não testadas |
+| Segurança das configurações privadas | Risco de perda ou exposição de credenciais | Backup criptografado e armazenamento externo ao repositório | Integridade e descriptografia validadas; restauração integral não testada |
 | pg_restore ausente no Ubuntu local | Cliente não instalado | Uso das imagens PostgreSQL já disponíveis no Codespaces para listar catálogos | Quatro catálogos legíveis; restauração integral adiada |
 
 ## Diagnóstico rápido
