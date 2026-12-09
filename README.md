@@ -47,15 +47,13 @@ O DAG concluiu 11 de 11 tarefas em 21min23s. As contagens dos 11 objetos foram c
 - `3_airflow/`: configuração da orquestração.
 - `.devcontainer/`: ambiente Codespaces.
 - `.github/workflows/ci.yml`: integração contínua.
-- `docs/`: documentação técnica e portfólio.
+- `docs/`: documentação técnica do projeto.
 
 ## Documentação
 
 - [Manual operacional](docs/01_manual_operacional.md)
-- [Backup e recuperação](docs/02_backup_e_recuperacao.md)
 - [Arquitetura](docs/03_arquitetura.md)
 - [Troubleshooting](docs/04_troubleshooting.md)
-- [Apresentação para portfólio](docs/05_portfolio.md)
 
 ## Segurança e operação
 
