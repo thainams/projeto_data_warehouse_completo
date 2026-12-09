@@ -52,8 +52,8 @@ O DAG concluiu 11 de 11 tarefas em 21min23s. As contagens dos 11 objetos foram c
 ## Documentação
 
 - [Manual operacional](docs/01_manual_operacional.md)
-- [Arquitetura](docs/03_arquitetura.md)
-- [Troubleshooting](docs/04_troubleshooting.md)
+- [Arquitetura](docs/02_arquitetura.md)
+- [Troubleshooting](docs/03_troubleshooting.md)
 
 ## Segurança e operação
 
