@@ -2,7 +2,7 @@
 
 ## Ambiente de referência
 
-Repositório: https://github.com/thainams/projeto_data_warehouse_completo, branch main. Codespace existente: `literate cod`. Raiz: `/workspaces/projeto_data_warehouse_completo`. Utilize o Bash do Codespace, não o PowerShell local. O ambiente antigo WSL/Docker Desktop foi descontinuado.
+Repositório: https://github.com/thainams/projeto_data_warehouse_completo, branch main. Utilize o Codespace associado ao repositório. Raiz: `/workspaces/projeto_data_warehouse_completo`. Utilize o Bash do Codespace, não o PowerShell local. O ambiente antigo WSL/Docker Desktop foi descontinuado.
 
 ## Inicialização
 
@@ -46,4 +46,4 @@ Confirme que não existem tarefas em andamento. Na pasta `3_airflow`, use `astro
 
 ## Observações
 
-O histórico comprova a execução do pipeline e a parada dos containers; a sequência acima foi organizada como manual e não foi reexecutada integralmente após sua redação. Em um Codespace novo, será necessário configurar segredos, dependências e volumes; consulte o guia de recuperação antes de reconstruir.
+O histórico comprova a execução do pipeline e a parada dos containers; a sequência acima foi organizada como manual e não foi reexecutada integralmente após sua redação. Em um Codespace novo, será necessário configurar as variáveis de ambiente, instalar as dependências e preparar os volumes antes de executar o pipeline.
