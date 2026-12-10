@@ -197,13 +197,17 @@ Abra `1_local_setup/.env` em um editor de texto e preencha `DBT_PASSWORD` com um
 
 ```dotenv
 DBT_USER=postgres
-DBT_PASSWORD=SUBSTITUA_POR_SUA_SENHA
+DBT_PASSWORD=postgres
 DBT_HOST=localhost
 DBT_PORT=5433
 DBT_THREADS=1
 ```
 
-O texto `SUBSTITUA_POR_SUA_SENHA` é apenas um marcador, não uma senha recomendada. O arquivo `.env` é privado e não deve ser publicado. A senha inicial é aplicada quando o volume do PostgreSQL é criado pela primeira vez; alterar o `.env` posteriormente não altera automaticamente a senha de um banco existente.
+Para fins didáticos, o exemplo utiliza o usuário `postgres` e a senha `postgres`. Essa configuração deve ser utilizada exclusivamente em ambientes locais de estudo e desenvolvimento, sem exposição pública do banco de dados.
+
+Para ambientes reais ou em nuvem, recomenda-se utilizar uma senha forte e exclusiva.
+
+O arquivo `.env` é privado e não deve ser publicado no repositório. A senha inicial é aplicada quando o volume do PostgreSQL é criado pela primeira vez; alterar o `.env` posteriormente não altera automaticamente a senha de um banco existente.
 
 ### 6.4. Criar a rede Docker e iniciar PostgreSQL
 
